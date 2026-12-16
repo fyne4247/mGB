@@ -1,3 +1,4 @@
+; Modified by fyne4247 for mGB Wave64 on 2026-12-16 from trash80/mGB 1.3.3 (GPL v2).
 
 _asmMain::
 	ld	A,#0x01
@@ -49,18 +50,24 @@ ret
 _asmLoadWav::
 push bc
     lda hl,4(sp)        ; Load a stack offset
-    ld  A,(hl)          ; Load micro offset into a
+    ld  A,(hl)          ; Load waveform index 0..63
+    and #0x3F
 
     ld bc,#_wavShapeLast
 	ld (bc),A
 
-	ld	HL, #_wavData; load HL with the beginning 
-	ld  C, A
-	ld  B, #0x00
-	add  HL, BC
-	
-	
-	;ld	HL, #_wavData; load HL with the beginning
+	ld	HL, #_wavData
+	ld	B, #0x00
+	ld	C, A
+	sla	C
+	rl	B
+	sla	C
+	rl	B
+	sla	C
+	rl	B
+	sla	C
+	rl	B
+	add	HL, BC
 	ld	C,#0x30	; #0xFF30 is the bottom of wave RAM
 	ld	A, #0x00		; \
 	ld	(#0xFF1A),A	; / Turn off wave channel

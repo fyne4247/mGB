@@ -1,0 +1,21 @@
+{
+  "projectVersion": "1.0.0",
+  "retroPlugVersion": "0.3.4",
+  "settings": {
+    "saveType": "state",
+    "audioRouting": "stereoMixDown",
+    "zoom": 2,
+    "midiRouting": "sendToAll",
+    "layout": "auto",
+    "includeRom": true
+  },
+  "systems": [{
+    "systemType": "sameBoy",
+    "romPath": "mGB-Wave64.gb",
+    "sramPath": "",
+    "sameBoy": {"model": "auto", "gameLink": false, "skipBootRom": true},
+    "input": {"key": "default.lua", "pad": "default.lua"},
+    "uiComponents": {},
+    "audioComponents": {}
+  }]
+}

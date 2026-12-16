@@ -1,3 +1,4 @@
+; Modified by fyne4247 for mGB Wave64 on 2026-12-16 from trash80/mGB 1.3.3 (GPL v2).
 _asmUpdatePu1::
 push bc
 	ld	hl, #_pu1NoteOffTrigger
@@ -65,6 +66,7 @@ _asmUpdatePu1PbWheelReset$::
     add	A,B
 	ld	E,A
     ld	A,#>_freq
+	adc	A,#0x00
 	ld	D,A
 
 	ld  A,(DE)
@@ -152,6 +154,7 @@ _asmUpdatePu2PbWheelReset$::
     add	A,B
 	ld	E,A
     ld	A,#>_freq
+	adc	A,#0x00
 	ld	D,A
 
 	ld  A,(DE)
@@ -261,6 +264,7 @@ _asmUpdateWavPbWheelReset$::
     add	A,B
 	ld	E,A
     ld	A,#>_freq
+	adc	A,#0x00
 	ld	D,A
 
 	ld  A,(DE)
@@ -380,7 +384,7 @@ _asmPlayNotePu1::
 
 	cp #0x00
 	jr	nz,_asmPlayNotePu1OnSet$
-	jr	_asmPlayNotePu1Off$
+	jp	_asmPlayNotePu1Off$
 
 _asmPlayNotePu1OnSet$::
 	ld	A, (#0xFF12)
@@ -431,6 +435,7 @@ _asmPlayNotePu1On$::
     add	A,B
 	ld	E,A
     ld	A,#>_freq
+	adc	A,#0x00
 	ld	D,A
 
 	ld  A,(DE)
@@ -522,7 +527,7 @@ _asmPlayNotePu2$::
 
 	cp #0x00
 	jr	nz,_asmPlayNotePu2OnSet$
-	jr	_asmPlayNotePu2Off$
+	jp	_asmPlayNotePu2Off$
 
 _asmPlayNotePu2OnSet$::
 	ld	A, (#0xFF17)
@@ -571,6 +576,7 @@ _asmPlayNotePu2On$::
     add	A,B
 	ld	E,A
     ld	A,#>_freq
+	adc	A,#0x00
 	ld	D,A
 
 	ld  A,(DE)
@@ -694,6 +700,7 @@ _asmPlayNoteWavSet$::
     add	A,B
 	ld	E,A
     ld	A,#>_freq
+	adc	A,#0x00
 	ld	D,A
 
 	ld  A,(DE)

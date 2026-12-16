@@ -1,5 +1,21 @@
+/* Modified by fyne4247 for mGB Wave64 on 2026-12-16 from trash80/mGB 1.3.3 (GPL v2). */
 #include <gb/gb.h>
 #include <mGB.h>
+#include <gb/isr.h>
+
+/* Serial MIDI input ring buffer state used by the assembly parser. */
+UBYTE serialBuffer[256];
+UBYTE serialBufferPosition;
+UBYTE serialBufferReadPosition;
+
+/* Receive each Game Boy link transfer into the MIDI parser ring buffer. */
+void asmUpdateSerial(void) __critical __interrupt
+{
+    serialBuffer[++serialBufferPosition] = SB_REG;
+    SC_REG = 0x80U;
+}
+
+ISR_VECTOR(VECTOR_SERIAL, asmUpdateSerial)
 
 void printbyte(UBYTE v1, UBYTE v2, UBYTE v3)
 {
@@ -64,6 +80,7 @@ void main()
 		loadDataSet(0x01U);
 		loadDataSet(0x02U);
 		loadDataSet(0x03U);
+    SC_REG = 0x80U; /* Arm the external-clock link receive. */
     enable_interrupts();
 
 

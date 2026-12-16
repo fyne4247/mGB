@@ -1,2 +1,6 @@
 Source/obj
 mgb.gb
+# Modified for Wave64 by fyne4247 on 2026-12-16
+/build/
+tests/build/
+__pycache__/

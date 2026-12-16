@@ -1,3 +1,4 @@
+/* Modified by fyne4247 for mGB Wave64 on 2026-12-16 from trash80/mGB 1.3.3 (GPL v2). */
 
 UBYTE wavStepCounter;
 
@@ -91,10 +92,11 @@ void updateValueSynth(UBYTE p)
 			wavOct = (wavOct - 2U) * 12U;
 		break;
 		case 14:
-			wavDataOffset = (dataSet[p]<<4) + dataSet[15];
+			wavDataOffset = dataSet[14] & 0x3FU;
 			break;
 		case 15:
-			wavDataOffset = (dataSet[14]<<4) + dataSet[p];
+			wavDataOffset = 32U + (dataSet[p] & 0x1FU);
+			dataSet[14] = wavDataOffset;
 			break;
 		case 16:
 			wavSweepSpeed = dataSet[p];
@@ -128,10 +130,10 @@ void updateValueSynth(UBYTE p)
 	}
 }
 
-void updateSynth(UBYTE synth)
+void updateSynth(UBYTE synth) OLDCALL
 {
 	for(i=0;i!=0x09U;i++) {
-		if(tableCursorLookup[synth][i] != 0xFFU) {
+		if(tableCursorLookup[synth][i] != 0xFFU && !(synth == WAV && tableCursorLookup[synth][i] == 15U)) {
 			dataSet[tableCursorLookup[synth][i]] = dataSet[tableCursorLookup[synth][i]];
 			updateValueSynth(tableCursorLookup[synth][i]);
 		}

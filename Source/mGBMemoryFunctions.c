@@ -1,3 +1,4 @@
+/* Modified by fyne4247 for mGB Wave64 on 2026-12-16 from trash80/mGB 1.3.3 (GPL v2). */
 
 void saveDataSet(UBYTE synth)
 {
@@ -34,7 +35,7 @@ void saveDataSet(UBYTE synth)
 	DISABLE_RAM_MBC1;
 }
 
-void loadDataSet(UBYTE synth)
+void loadDataSet(UBYTE synth) OLDCALL
 {
     ENABLE_RAM_MBC1;
 	x = dataSet[(synth + 24U)] * 8U;

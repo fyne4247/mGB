@@ -1,4 +1,41 @@
-# mGB
+# mGB Wave64
+
+**[Download the Wave64 cartridge](https://raw.githubusercontent.com/fyne4247/mGB/master/mGB-Wave64.gb)** · [Try the MIDI demo](https://raw.githubusercontent.com/fyne4247/mGB/master/examples/Wave64-CC.mid) · [Build from source](BUILD.md)
+
+Wave64 expands the Game Boy wave channel in [trash80’s mGB 1.3.3](https://github.com/trash80/mGB) to **64 sounds**. The first 16 shapes are byte-for-byte identical to the originals. The next 16 include a sine, pulses, organ, bell and soft noise. The last 32 form a sequence of vowel sounds.
+
+## Play it
+
+1. Load **`mGB-Wave64.gb`** in [RetroPlugMac](https://github.com/fyne4247/RetroPlugMac) on a stereo instrument track. Wait for the mGB main screen.
+2. Send MIDI on **channel 3**. Hold note **57** (about 220 Hz) and move the modulation wheel to select a sound.
+3. Sweep the breath controller (CC2) from 0 to 127 to hear **ah → eh → ee → oh → oo → ah**. The vowels move in pitch as you play.
+
+| Bank | Shape on screen | Mod wheel (CC1) |
+| --- | --- | --- |
+| Original mGB | `00`–`0F` | 0–31 |
+| New classics | `10`–`1F` | 32–63 |
+| Vowel loop | `20`–`3F` | 64–127 |
+
+Each pair of CC1 values selects one shape. Try 32 for sine, 40 for organ, 52 for bell and 64 for the first “ah”. Each group of four CC2 values picks one vowel frame. The last controller you move determines the sound. Shape numbers on the Game Boy screen are hexadecimal.
+
+The [16-second MIDI demo](examples/Wave64-CC.mid) has a four-second lead-in, four shape selections, a short phrase and one- and four-second vowel sweeps. In Logic, set the instrument track’s MIDI Out Channel to 3 and put the imported region on that track.
+
+**Existing songs** may use the original controller ranges. Keep using [the original mGB.gb](mGB.gb) for those songs. The new cartridge has its own filename so you can keep both.
+
+## Source and license
+
+Modified by fyne4247 on 2026-12-16 from [trash80/mGB at 4e70bdf](https://github.com/trash80/mGB/tree/4e70bdf6e314e444d592d66a5a24830afc7a8de5). Wave64 adds the expanded wave bank, controller mapping, display and preset support, and a GBDK-2020 build. The original cartridge and historical releases are preserved.
+
+The [cartridge source](Source/), [generator](tools/gen_wavetables.py), [Makefile](Makefile) and [verification tools](tests/README.md) accompany the ROM under the [GNU General Public License, version 2](LICENSE.md). Copyright remains with the respective authors. Distributed without warranty.
+
+Tested with SameBoy in DMG-B and CGB-C modes and with RetroPlugMac in Logic. Physical Game Boy hardware is untested.
+
+---
+
+## Original mGB documentation
+
+The MIDI chart below includes the Wave64 controls.
+
 mGB is a Gameboy cartridge program (You need a Flash Cart and Transfer hardware) That enables the Gameboy to act as a full MIDI supported sound module. It works with the old DMG Gameboy as well as GBC/GBA.
 
 [More information about Arduinoboy](https://github.com/trash80/arduinoboy)
@@ -90,8 +127,8 @@ Note: the name and number at the bottom left of the screen indicates the midi CC
  * WAV - MIDI CH3
   * Program Change: 1 to 15
   * PB: pitch bend - up to +/- 12
-  * cc1: shape select : 16 possible on a 0 to 127 range
-  * cc2: shape offset : 32 possible on a 0 to 127 range
+  * cc1: shape select : 64 possible on a 0 to 127 range
+  * cc2: vowel morph position : 32 frames (slots 32-63) on a 0 to 127 range
   * cc3: Pitch Sweep speed. 0=Off, 1-127 speed.
   * cc4: Pitchbend Range
   * cc5: Load Preset

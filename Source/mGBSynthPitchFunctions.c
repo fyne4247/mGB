@@ -1,4 +1,5 @@
-void setPitchBendFrequencyOffset(UBYTE synth)
+/* Modified by fyne4247 for mGB Wave64 on 2026-12-16 from trash80/mGB 1.3.3 (GPL v2). */
+void setPitchBendFrequencyOffset(UBYTE synth) OLDCALL
 {
   UWORD freqRange;
   UWORD f = freq[noteStatus[(synth<<1)+0x01]];
@@ -37,7 +38,7 @@ void setPitchBendFrequencyOffset(UBYTE synth)
 	}
 }
 
-void setPitchBendFrequencyOffsetNoise()
+void setPitchBendFrequencyOffsetNoise() OLDCALL
 {
   systemIdle = 0;
   if(pbWheelIn[NOI] & 0x80) {

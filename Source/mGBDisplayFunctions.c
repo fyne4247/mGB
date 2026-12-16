@@ -1,3 +1,4 @@
+/* Modified by fyne4247 for mGB Wave64 on 2026-12-16 from trash80/mGB 1.3.3 (GPL v2). */
 void printversion()
 {
 	set_bkg_tiles(1,16,10,1,versionnumber);
@@ -52,14 +53,9 @@ void updateDisplayValue(UBYTE p,UBYTE v)
 			set_bkg_tiles(tableData[p][0],tableData[p][1],2,1,panmap[v]);
 			break;
 		case 14U:
-			if(v > 7U) {
-				bkg[1]=v-7;
-				bkg[0]=48;
-				set_bkg_tiles(tableData[p][0],tableData[p][1],2,1,bkg);
-			} else {
-				bkg[0]=39+v;
-				set_bkg_tiles(tableData[p][0],tableData[p][1],2,1,bkg);
-			}
+			bkg[0]=1+(v >> 4);
+			bkg[1]=1+(0x0F & v);
+			set_bkg_tiles(tableData[p][0],tableData[p][1],2,1,bkg);
 			break;
 		case 3U:
 			bkg[0]=1+(v >> 4);
@@ -86,7 +82,7 @@ void updateDisplayValue(UBYTE p,UBYTE v)
 	}
 }
 
-void updateDisplaySynth()
+void updateDisplaySynth() OLDCALL
 {
   //printbyte(serialBufferPosition,serialBufferReadPosition,serialBuffer[serialBufferPosition]);
 	for(i=0;i!=0x09U;i++) {
@@ -99,6 +95,7 @@ void updateDisplaySynth()
 void updateDisplay()
 {
   UBYTE x=0;
+  UBYTE savedWavSlot = dataSet[14] & 0x3FU;
 	for(j=0;j!=0x04U;j++) {
 		for(i=0;i!=0x09U;i++) {
 			if(tableCursorLookup[j][i] != 0xFFU) {
@@ -108,6 +105,8 @@ void updateDisplay()
 			}
 		}
 	}
+	dataSet[14] = savedWavSlot;
+	wavDataOffset = savedWavSlot;
 }
 
 void setCursor()
@@ -163,7 +162,7 @@ void showCursor()
 	setCursor();
 }
 
-void setPlayMarker()
+void setPlayMarker() OLDCALL
 {
 	for(j=0;j!=4;j++) {
 		if(!j) {

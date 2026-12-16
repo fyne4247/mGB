@@ -1,3 +1,4 @@
+; Modified by fyne4247 for mGB Wave64 on 2026-12-16 from trash80/mGB 1.3.3 (GPL v2).
 
 _asmUpdateMidiBuffer::
 push bc
@@ -13,6 +14,7 @@ push bc
     add	A,(hl)
 	ld	E,A
     ld	A,#>_serialBuffer
+	adc	A,#0x00
 	ld	D,A
 	ld	A,(DE)
 
@@ -767,22 +769,14 @@ _asmWavWav$::
 
 	ld	hl,#_valueByte
 	ld	A,(hl)
-	RLCA
-	AND #0xF0
-	SWAP A
-
+	srl	A
+	and	#0x3F
 	ld	de,#_dataSet + 14
-    ld	(de),A
-
-	SWAP A
-
-	ld	hl,#_dataSet + 15
-	ADD A,(hl)
+	ld	(de),A
 	ld	hl,#_wavDataOffset
 	ld	(hl),A
 pop	bc
 ret
-
 
 _asmWavOst$::
 	ld	de,#_parameterLock + 15
@@ -792,23 +786,22 @@ _asmWavOst$::
 
 	ld	hl,#_valueByte
 	ld	A,(hl)
-	RRCA
-	RRCA
-	AND #0x1F
+	and	#0x7F
+	ld	hl,#_wavMorphMap
+	ld	C,A
+	ld	B,#0x00
+	add	HL,BC
+	ld	A,(hl)
+	and	#0x3F
+	ld	de,#_dataSet + 14
+	ld	(de),A
+	ld	HL,#_wavDataOffset
+	ld	(HL),A
+	sub	#0x20
 	ld	de,#_dataSet + 15
-    ld	(de),A
-	ld	B,A
-
-	ld	hl,#_dataSet + 14
-	ld  A,(hl)
-	SWAP A
-	ADD B
-
-	ld	hl,#_wavDataOffset
-	ld	(hl),A
+	ld	(de),A
 pop	bc
 ret
-
 
 _asmWavSwp$::
 	ld	de,#_parameterLock + 16
@@ -864,7 +857,7 @@ ret
 
 
 _asmWavPan$::
-	ld	de,#_parameterLock + 12
+	ld	de,#_parameterLock + 19
 	ld	A,(de)
 	bit 0, A
 	jp nz, _popReturn$
@@ -978,7 +971,7 @@ _asmWavNf$::
 	ld (#0xFF1C),A
 	ld	hl,#_wavSus
     ld	(hl),A
-	ld	de,#_dataSet + 11
+	ld	de,#_dataSet + 18
     ld	(de),A
 pop	bc
 ret
@@ -1194,47 +1187,110 @@ pop	bc
 ret
 
 _asmPolyWav$::
-	call _asmPu1Wav$;
-push	bc
-	call _asmPu2Wav$;
-push	bc
-	call _asmWavWav$;
+	ld	hl,#_asmPolyWavAfterPu1$
+	push	hl
+	push	bc
+	jp	_asmPu1Wav$
+_asmPolyWavAfterPu1$:
+	ld	hl,#_asmPolyWavAfterPu2$
+	push	hl
+	push	bc
+	jp	_asmPu2Wav$
+_asmPolyWavAfterPu2$:
+	ld	hl,#_asmPolyWavAfterWav$
+	push	hl
+	push	bc
+	jp	_asmWavWav$
+_asmPolyWavAfterWav$:
+pop	bc
 ret
 
 _asmPolyEnv$::
-	call _asmPu1Env$;
-push	bc
-	call _asmPu2Env$;
+	ld	hl,#_asmPolyEnvAfterPu1$
+	push	hl
+	push	bc
+	jp	_asmPu1Env$
+_asmPolyEnvAfterPu1$:
+	ld	hl,#_asmPolyEnvAfterPu2$
+	push	hl
+	push	bc
+	jp	_asmPu2Env$
+_asmPolyEnvAfterPu2$:
+pop	bc
 ret
 
 _asmPolyLod$::
-	call _asmPu1Lod$;
-push	bc
-	call _asmPu2Lod$;
-push	bc
-	call _asmWavLod$;
+	ld	hl,#_asmPolyLodAfterPu1$
+	push	hl
+	push	bc
+	jp	_asmPu1Lod$
+_asmPolyLodAfterPu1$:
+	ld	hl,#_asmPolyLodAfterPu2$
+	push	hl
+	push	bc
+	jp	_asmPu2Lod$
+_asmPolyLodAfterPu2$:
+	ld	hl,#_asmPolyLodAfterWav$
+	push	hl
+	push	bc
+	jp	_asmWavLod$
+_asmPolyLodAfterWav$:
+pop	bc
 ret
 
 _asmPolyPan$::
-	call _asmPu1Pan$;
-push	bc
-	call _asmPu2Pan$;
-push	bc
-	call _asmWavPan$;
+	ld	hl,#_asmPolyPanAfterPu1$
+	push	hl
+	push	bc
+	jp	_asmPu1Pan$
+_asmPolyPanAfterPu1$:
+	ld	hl,#_asmPolyPanAfterPu2$
+	push	hl
+	push	bc
+	jp	_asmPu2Pan$
+_asmPolyPanAfterPu2$:
+	ld	hl,#_asmPolyPanAfterWav$
+	push	hl
+	push	bc
+	jp	_asmWavPan$
+_asmPolyPanAfterWav$:
+pop	bc
 ret
 
 _asmPolySus$::
-	call _asmPu1Sus$;
-push	bc
-	call _asmPu2Sus$;
-push	bc
-	call _asmWavSus$;
+	ld	hl,#_asmPolySusAfterPu1$
+	push	hl
+	push	bc
+	jp	_asmPu1Sus$
+_asmPolySusAfterPu1$:
+	ld	hl,#_asmPolySusAfterPu2$
+	push	hl
+	push	bc
+	jp	_asmPu2Sus$
+_asmPolySusAfterPu2$:
+	ld	hl,#_asmPolySusAfterWav$
+	push	hl
+	push	bc
+	jp	_asmWavSus$
+_asmPolySusAfterWav$:
+pop	bc
 ret
 
 _asmPolyNf$::
-	call _asmPu1Nf$;
-push	bc
-	call _asmPu2Nf$;
-push	bc
-	call _asmWavNf$;
+	ld	hl,#_asmPolyNfAfterPu1$
+	push	hl
+	push	bc
+	jp	_asmPu1Nf$
+_asmPolyNfAfterPu1$:
+	ld	hl,#_asmPolyNfAfterPu2$
+	push	hl
+	push	bc
+	jp	_asmPu2Nf$
+_asmPolyNfAfterPu2$:
+	ld	hl,#_asmPolyNfAfterWav$
+	push	hl
+	push	bc
+	jp	_asmWavNf$
+_asmPolyNfAfterWav$:
+pop	bc
 ret
